@@ -2,6 +2,31 @@
 
 Repo học và thực hành phân tích chuỗi thời gian theo tháng.
 
+## Notebook chính
+
+**[Lab 1 — Khám phá chuỗi thời gian](notebooks/lab_01_exploration.ipynb)**
+
+Notebook chứa lý thuyết, mã tính trực tiếp, bảng, biểu đồ và kết luận.
+Các ô đã được chạy và lưu output. Có thể đọc kết quả ngay khi mở file.
+
+## Mở notebook
+
+Cài môi trường theo hướng dẫn bên dưới. Sau đó cài các gói notebook.
+
+~~~powershell
+uv pip install --python .venv/Scripts/python.exe -e ".[notebook,test]"
+& .venv/Scripts/python.exe -m jupyterlab notebooks/lab_01_exploration.ipynb
+~~~
+
+Để chạy lại toàn bộ, chọn Run All trong JupyterLab.
+
+Script tạo notebook nằm tại tools/build_notebook.py. Lệnh sau dựng lại và
+thực thi notebook, ghi đè file notebook hiện tại.
+
+~~~powershell
+& .venv/Scripts/python.exe tools/build_notebook.py --execute
+~~~
+
 ## Kết quả học tập
 
 Sau bài này, người học có thể đọc một chuỗi theo thời gian, kiểm tra cấu trúc tương quan, thực hiện phân rã, đánh giá dữ liệu thiếu và trình bày kết luận có bằng chứng.
@@ -86,6 +111,8 @@ src/tslab/run.py      Điều phối bài thực hành
 src/tslab/stage.py    Chạy từng chặng
 tests/                Kiểm thử
 docs/                 Bài học và tài liệu thực hiện
+notebooks/            Bài thực hành đã chạy
+tools/                Script tạo notebook
 agent/                Hướng dẫn thực thi cho agent
 outputs/              Kết quả từng lần chạy
 ~~~
